@@ -9,7 +9,7 @@
 
 *Formerly FLSUN_RemoteScreen. Part of DeltaKit, the plugin family for the FLSun T1 and T1 Pro. Folder, plugin and macro names on the printer are unchanged.*
 
-> **Easiest install: use [FLSUN_Updater](https://github.com/DIEHARDave/deltakit-updater).** Install FLSUN_Updater once, then turn on `flsun_remote_screen` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
+> **Easiest install: use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater).** Install DeltaKit Updater once, then turn on `flsun_remote_screen` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
 
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
@@ -33,7 +33,7 @@ It needs nothing beyond what's already on the printer, and it sends a new image 
 
 SSH into the printer as `pi` (the default password is `1`).
 
-1. Prepare the system. FLSun's system image can't reach GitHub as shipped: the clock starts about a year and a half in the past, the certificate links are missing, and git's https support was removed. These commands fix all three (skip them if [FLSUN_Timelapse](https://github.com/DIEHARDave/deltakit-timelapse) is already installed; it makes the same fixes):
+1. Prepare the system. FLSun's system image can't reach GitHub as shipped: the clock starts about a year and a half in the past, the certificate links are missing, and git's https support was removed. These commands fix all three (skip them if [DeltaKit Timelapse](https://github.com/DIEHARDave/deltakit-timelapse) is already installed; it makes the same fixes):
 
    ```sh
    sudo ntpdate -u -b time.google.com
@@ -68,18 +68,18 @@ The installer also adds a second webcam named **Screen**, so the printer's scree
 
 The Screen webcam embeds the `/screen/` page, so you can tap and swipe it right in the dashboard. This needs a Mainsail or Fluidd that can show a web page as a webcam (the "iframe" type), such as the current releases. FLSun's stock Mainsail 2.12 can't, so with it, open `/screen/` to touch. If you installed an earlier version, run `~/FLSUN_RemoteScreen/install.sh` again to switch the webcam over.
 
-The installer always lists Screen after your camera, so FLSUN_Timelapse keeps recording the camera and HelixScreen's camera view keeps showing it. Both use the first webcam Moonraker lists. To leave the Screen webcam out, install with `~/FLSUN_RemoteScreen/install.sh --no-webcam`, or delete it later in Mainsail's or Fluidd's webcam settings.
+The installer always lists Screen after your camera, so DeltaKit Timelapse keeps recording the camera and HelixScreen's camera view keeps showing it. Both use the first webcam Moonraker lists. To leave the Screen webcam out, install with `~/FLSUN_RemoteScreen/install.sh --no-webcam`, or delete it later in Mainsail's or Fluidd's webcam settings.
 
 ### With HelixScreen
 
-FLSUN_RemoteScreen is for FLSun's stock screen only. HelixScreen shares its screen itself (Settings > Connection > Screen Sharing, port 7130) and adds its own "HelixScreen Screen" webcam, so with HelixScreen installed:
+DeltaKit Remote Screen is for FLSun's stock screen only. HelixScreen shares its screen itself (Settings > Connection > Screen Sharing, port 7130) and adds its own "HelixScreen Screen" webcam, so with HelixScreen installed:
 
 - the `flsun_remote_screen` service turns itself off: it starts, takes its Screen webcam out of the dashboard and exits for good;
 - `/screen/` opens HelixScreen's screen page instead (when its sharing is on).
 
 If HelixScreen is removed and FLSun's stock screen comes back, the service starts again and puts back the Screen webcam it took out.
 
-With [FLSUN_Updater](https://github.com/DIEHARDave/deltakit-updater) this is automatic: installing `helixscreen` turns `flsun_remote_screen` off and HelixScreen's screen sharing (with touch control) on, and removing `helixscreen` turns it back on. If you turn HelixScreen's sharing off on the screen later, it stays off.
+With [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater) this is automatic: installing `helixscreen` turns `flsun_remote_screen` off and HelixScreen's screen sharing (with touch control) on, and removing `helixscreen` turns it back on. If you turn HelixScreen's sharing off on the screen later, it stays off.
 
 ## Settings
 
@@ -111,7 +111,7 @@ If you recalibrate HelixScreen's touch, the remote screen picks up the new calib
 | `/etc/ssl/certs` | Rebuilds the missing certificate links (`update-ca-certificates`) |
 | git | Reinstalls Debian's git package (2.20.1-2+deb10u9) to restore the https support FLSun deleted |
 
-FLSUN_Timelapse makes the same three system fixes with the same files, so installing both plugins, in either order, is safe.
+DeltaKit Timelapse makes the same three system fixes with the same files, so installing both plugins, in either order, is safe.
 
 ## How it works
 
@@ -128,7 +128,7 @@ FLSUN_Timelapse makes the same three system fixes with the same files, so instal
 rm -rf ~/FLSUN_RemoteScreen
 ```
 
-The system fixes (clock service, certificate links, git) stay, because they help the rest of the printer too, and FLSUN_Timelapse relies on them.
+The system fixes (clock service, certificate links, git) stay, because they help the rest of the printer too, and DeltaKit Timelapse relies on them.
 
 ## Credits
 
