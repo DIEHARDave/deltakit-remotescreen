@@ -43,15 +43,25 @@ command -v python3 > /dev/null || die "python3 not found"
 [ -f "$MOONRAKER_CONF" ] || die "$MOONRAKER_CONF not found"
 [ -d /etc/nginx/sites-enabled ] || die "nginx not found"
 
-# Clock, certificates and git https support, shared with FLSUN_Timelapse;
-# see prepare.sh.
-"${REPO_DIR}/prepare.sh"
+# prepare.sh and flsun-timesync repair FLSun's Debian 10 image (clock,
+# certificates, git https) and are T1-only. The V400 (Speeder Pad) runs
+# Ubuntu, where those are intact and prepare.sh fails (its sudo ntpdate and a
+# Debian-10 armhf git .deb do not apply), so skip them there, matching the
+# other DeltaKit installers.
+UBUNTU=""
+grep -qs '^ID=ubuntu' /etc/os-release && UBUNTU=1
 
-msg "Installing the boot service that sets the clock"
-sudo install -m 755 "${REPO_DIR}/system/flsun-timesync" /usr/local/bin/flsun-timesync
-sudo install -m 644 "${REPO_DIR}/system/flsun-timesync.service" /etc/systemd/system/flsun-timesync.service
-sudo systemctl daemon-reload
-sudo systemctl enable flsun-timesync.service > /dev/null 2>&1
+if [ -z "$UBUNTU" ]; then
+    # Clock, certificates and git https support, shared with FLSUN_Timelapse;
+    # see prepare.sh.
+    "${REPO_DIR}/prepare.sh"
+
+    msg "Installing the boot service that sets the clock"
+    sudo install -m 755 "${REPO_DIR}/system/flsun-timesync" /usr/local/bin/flsun-timesync
+    sudo install -m 644 "${REPO_DIR}/system/flsun-timesync.service" /etc/systemd/system/flsun-timesync.service
+    sudo systemctl daemon-reload
+    sudo systemctl enable flsun-timesync.service > /dev/null 2>&1
+fi
 
 # Before v0.2.0 the service was flsun-remote-screen. FLSun's Moonraker only
 # restarts a service named like its update manager section, so it was
