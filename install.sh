@@ -138,8 +138,8 @@ if [ "$HELIX" = 1 ]; then
     python3 "${REPO_DIR}/server/remote_screen.py" || [ $? = 10 ] \
         || warn "could not remove the Screen webcam"
     msg "Done. HelixScreen shares the screen itself: turn it on under its"
-    msg "Settings > Connection > Screen Sharing (FLSUN_Updater does that for you)."
-    msg "FLSUN_RemoteScreen starts again if FLSun's stock screen comes back."
+    msg "Settings > Connection > Screen Sharing (DeltaKit Updater does that for you)."
+    msg "DeltaKit Remote Screen starts again if FLSun's stock screen comes back."
     exit 0
 fi
 
