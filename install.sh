@@ -74,9 +74,16 @@ if [ -f "/etc/systemd/system/${OLD_SERVICE}.service" ]; then
     sudo rm -f "/etc/systemd/system/${OLD_SERVICE}.service"
 fi
 [ -f "$ASVC" ] && sed -i "/^${OLD_SERVICE}\$/d" "$ASVC"
-if [ -f "${CONFIG_DIR}/flsun_remote_screen.conf" ]; then
-    sed -i "s/^managed_services: ${OLD_SERVICE}\$/managed_services: ${SERVICE}/" \
-        "${CONFIG_DIR}/flsun_remote_screen.conf"
+# Fix an already-copied conf (copied once, never overwritten): this section is
+# deltakit-remotescreen but the service keeps its old name, so drop any
+# managed_services line Moonraker would reject and mark it is_system_service:
+# False so Moonraker does not manage or warn about a service. The installer and
+# the HelixScreen hook own the service.
+RS_CONF="${CONFIG_DIR}/flsun_remote_screen.conf"
+if [ -f "$RS_CONF" ]; then
+    sed -i "/^managed_services:/d" "$RS_CONF"
+    grep -q "^is_system_service:" "$RS_CONF" \
+        || sed -i "/^\[update_manager /a is_system_service: False" "$RS_CONF"
 fi
 
 msg "Installing the screen service"
