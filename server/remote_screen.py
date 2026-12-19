@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# FLSUN_RemoteScreen - view and control the FLSun T1 Pro touchscreen from a
+# DeltaKit Remote Screen - view and control the FLSun T1 Pro touchscreen from a
 # browser. Reads /dev/fb0, serves it as PNG, and turns clicks into touch
 # events on the touch panel's input device.
 #
@@ -534,7 +534,7 @@ def main():
 
     if helixscreen_installed():
         log("HelixScreen is installed and shares the screen itself; "
-            "FLSUN_RemoteScreen is only for FLSun's stock screen. Exiting.")
+            "DeltaKit Remote Screen is only for FLSun's stock screen. Exiting.")
         sync_webcam(True)
         sys.exit(EXIT_HELIXSCREEN)
     threading.Thread(target=sync_webcam, args=(False,), daemon=True).start()

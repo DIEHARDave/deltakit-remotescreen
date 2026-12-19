@@ -7,7 +7,7 @@
 
 # DeltaKit Remote Screen (deltakit-remotescreen)
 
-*Formerly FLSUN_RemoteScreen. Part of DeltaKit, the plugin family for the FLSun T1 and T1 Pro. Folder, plugin and macro names on the printer are unchanged.*
+*Formerly FLSUN_RemoteScreen. Part of DeltaKit, the plugin family for the FLSun T1 and T1 Pro. An existing install keeps working: the DeltaKit Updater renames the folder (`~/FLSUN_RemoteScreen` to `~/deltakit-remotescreen`) and the plugin name (`flsun_remote_screen` to `deltakit-remotescreen`) on its next run, leaving a link behind and accepting the old name for good. The `flsun_remote_screen` service keeps its name.*
 
 > **Easiest install: use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater).** Install DeltaKit Updater once, then turn on `flsun_remote_screen` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
 
@@ -46,13 +46,13 @@ SSH into the printer as `pi` (the default password is `1`).
 
    ```sh
    cd ~
-   git clone https://github.com/DIEHARDave/deltakit-remotescreen.git FLSUN_RemoteScreen
-   ~/FLSUN_RemoteScreen/install.sh
+   git clone https://github.com/DIEHARDave/deltakit-remotescreen.git deltakit-remotescreen
+   ~/deltakit-remotescreen/install.sh
    ```
 
 The installer runs the system fixes again and installs a boot service that keeps the clock right, so the fixes are in place whichever FLSun plugin you install first. It restarts Moonraker but not Klipper, so it's safe to run during a print. Run it again after a FLSun firmware update that resets the web server.
 
-**Updating from v0.1.x:** run `~/FLSUN_RemoteScreen/install.sh` once after updating. v0.2.0 renames the service from `flsun-remote-screen` to `flsun_remote_screen`, because FLSun's Moonraker only restarts a service named like its update manager entry. Until you do, the update manager can't restart the remote screen after an update.
+**Updating from v0.1.x:** run `~/deltakit-remotescreen/install.sh` once after updating. v0.2.0 renames the service from `flsun-remote-screen` to `flsun_remote_screen`, because FLSun's Moonraker only restarts a service named like its update manager entry. Until you do, the update manager can't restart the remote screen after an update.
 
 ## Use
 
@@ -66,9 +66,9 @@ The installer also adds a second webcam named **Screen**, so the printer's scree
 
 ![The camera and the printer's screen side by side in Mainsail's webcam panel](docs/mainsail-webcam.png)
 
-The Screen webcam embeds the `/screen/` page, so you can tap and swipe it right in the dashboard. This needs a Mainsail or Fluidd that can show a web page as a webcam (the "iframe" type), such as the current releases. FLSun's stock Mainsail 2.12 can't, so with it, open `/screen/` to touch. If you installed an earlier version, run `~/FLSUN_RemoteScreen/install.sh` again to switch the webcam over.
+The Screen webcam embeds the `/screen/` page, so you can tap and swipe it right in the dashboard. This needs a Mainsail or Fluidd that can show a web page as a webcam (the "iframe" type), such as the current releases. FLSun's stock Mainsail 2.12 can't, so with it, open `/screen/` to touch. If you installed an earlier version, run `~/deltakit-remotescreen/install.sh` again to switch the webcam over.
 
-The installer always lists Screen after your camera, so DeltaKit Timelapse keeps recording the camera and HelixScreen's camera view keeps showing it. Both use the first webcam Moonraker lists. To leave the Screen webcam out, install with `~/FLSUN_RemoteScreen/install.sh --no-webcam`, or delete it later in Mainsail's or Fluidd's webcam settings.
+The installer always lists Screen after your camera, so DeltaKit Timelapse keeps recording the camera and HelixScreen's camera view keeps showing it. Both use the first webcam Moonraker lists. To leave the Screen webcam out, install with `~/deltakit-remotescreen/install.sh --no-webcam`, or delete it later in Mainsail's or Fluidd's webcam settings.
 
 ### With HelixScreen
 
@@ -124,8 +124,8 @@ DeltaKit Timelapse makes the same three system fixes with the same files, so ins
 ## Uninstall
 
 ```sh
-~/FLSUN_RemoteScreen/uninstall.sh
-rm -rf ~/FLSUN_RemoteScreen
+~/deltakit-remotescreen/uninstall.sh
+rm -rf ~/deltakit-remotescreen
 ```
 
 The system fixes (clock service, certificate links, git) stay, because they help the rest of the printer too, and DeltaKit Timelapse relies on them.

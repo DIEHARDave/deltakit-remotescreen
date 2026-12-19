@@ -1,6 +1,6 @@
 #!/bin/bash
-# FLSUN_RemoteScreen installer for the FLSun T1 Pro.
-# Run as the pi user from the cloned repo: ~/FLSUN_RemoteScreen/install.sh
+# DeltaKit Remote Screen installer for the FLSun T1 Pro.
+# Run as the pi user from the cloned repo: ~/deltakit-remotescreen/install.sh
 # Options:
 #   --no-webcam   don't add the "Screen" webcam to Mainsail's and Fluidd's
 #                 dashboard
@@ -35,9 +35,11 @@ for arg in "$@"; do
 done
 
 [ "$(id -u)" -ne 0 ] || die "run as the pi user, not root (sudo is used where needed)"
-# The service and nginx config point at this path.
-[ "$REPO_DIR" = "${HOME}/FLSUN_RemoteScreen" ] \
-    || die "clone the repo to ${HOME}/FLSUN_RemoteScreen (it is at $REPO_DIR)"
+# The service and nginx config point at this path. Accept the DeltaKit folder
+# and the former FLSUN_RemoteScreen name (a link after the rename).
+[ "$REPO_DIR" = "${HOME}/deltakit-remotescreen" ] \
+    || [ "$REPO_DIR" = "${HOME}/FLSUN_RemoteScreen" ] \
+    || die "clone the repo to ${HOME}/deltakit-remotescreen (it is at $REPO_DIR)"
 command -v python3 > /dev/null || die "python3 not found"
 [ -e /dev/fb0 ] || die "/dev/fb0 not found"
 [ -f "$MOONRAKER_CONF" ] || die "$MOONRAKER_CONF not found"

@@ -1,5 +1,5 @@
 [Unit]
-Description=FLSUN_RemoteScreen - browser view and control of the touchscreen
+Description=DeltaKit Remote Screen - browser view and control of the touchscreen
 After=rc-local.service network.target
 
 [Service]
@@ -8,7 +8,7 @@ User=pi
 # video: read /dev/fb0. input: write touch events to /dev/input/event1.
 SupplementaryGroups=video input
 EnvironmentFile=-/home/pi/printer_data/config/flsun_remote_screen.env
-ExecStart=/usr/bin/python3 /home/pi/FLSUN_RemoteScreen/server/remote_screen.py $REMOTE_SCREEN_ARGS
+ExecStart=/usr/bin/python3 /home/pi/deltakit-remotescreen/server/remote_screen.py $REMOTE_SCREEN_ARGS
 Restart=always
 # Exit 10: HelixScreen is installed and shares the screen itself.
 RestartPreventExitStatus=10

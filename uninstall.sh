@@ -1,5 +1,5 @@
 #!/bin/bash
-# Removes FLSUN_RemoteScreen.
+# Removes DeltaKit Remote Screen.
 
 set -e
 
@@ -50,4 +50,4 @@ fi
 msg "Restarting Moonraker"
 sudo systemctl restart moonraker
 
-msg "Done. Delete ~/FLSUN_RemoteScreen to finish."
+msg "Done. Delete ~/deltakit-remotescreen to finish."
