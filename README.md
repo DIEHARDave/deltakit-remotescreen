@@ -7,7 +7,7 @@
 
 # DeltaKit Remote Screen (deltakit-remotescreen)
 
-*Formerly FLSUN_RemoteScreen. Part of DeltaKit, the plugin family for the FLSun T1 and T1 Pro. An existing install keeps working: the DeltaKit Updater renames the folder (`~/FLSUN_RemoteScreen` to `~/deltakit-remotescreen`) and the plugin name (`flsun_remote_screen` to `deltakit-remotescreen`) on its next run, leaving a link behind and accepting the old name for good. The `flsun_remote_screen` service keeps its name.*
+*Formerly FLSUN_RemoteScreen. Part of DeltaKit, the plugin family for FLSun printers. An existing install keeps working: the DeltaKit Updater renames the folder (`~/FLSUN_RemoteScreen` to `~/deltakit-remotescreen`) and the plugin name (`flsun_remote_screen` to `deltakit-remotescreen`) on its next run, leaving a link behind and accepting the old name for good. The `flsun_remote_screen` service keeps its name.*
 
 > **Easiest install: use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater).** Install DeltaKit Updater once, then turn on `flsun_remote_screen` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
 
