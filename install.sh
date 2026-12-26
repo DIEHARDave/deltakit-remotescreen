@@ -89,7 +89,8 @@ for link in /etc/nginx/sites-enabled/*; do
     site=$(readlink -f "$link")
     [ -f "$site" ] || continue
     grep -q 'server_name' "$site" || continue
-    grep -q "include ${SNIPPET};" "$site" && continue
+    # DeltaKit Updater's Fluidd site has it with a wildcard: ...screen*.conf
+    grep -q "include ${SNIPPET%.conf}\*\{0,1\}\.conf;" "$site" && continue
     sudo cp "$site" "${site}.flsun_remote_screen.bak"
     backups+=("$site")
     # Mainsail's site has a single server block; add the include inside it.
