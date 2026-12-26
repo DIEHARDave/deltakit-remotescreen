@@ -9,7 +9,7 @@
 
 *Formerly FLSUN_RemoteScreen. Part of DeltaKit, the plugin family for FLSun printers. An existing install keeps working: the DeltaKit Updater renames the folder (`~/FLSUN_RemoteScreen` to `~/deltakit-remotescreen`) and the plugin name (`flsun_remote_screen` to `deltakit-remotescreen`) on its next run, leaving a link behind and accepting the old name for good. The `flsun_remote_screen` service keeps its name.*
 
-> **Easiest install: use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater).** Install DeltaKit Updater once, then turn on `flsun_remote_screen` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
+> **Easiest install: use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater).** Install DeltaKit Updater once, then turn on `deltakit-remotescreen` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
 
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
@@ -33,24 +33,17 @@ It needs nothing beyond what's already on the printer, and it sends a new image 
 
 SSH into the printer as `pi` (the default password is `1`).
 
-1. Prepare the system. FLSun's system image can't reach GitHub as shipped: the clock starts about a year and a half in the past, the certificate links are missing, and git's https support was removed. These commands fix all three (skip them if [DeltaKit Timelapse](https://github.com/DIEHARDave/deltakit-timelapse) is already installed; it makes the same fixes):
+**Install [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater) first.** This plugin is meant to be used with it. FLSun's system image can't reach GitHub as shipped (wrong clock, missing certificate links, no https support in git). DeltaKit Updater fixes that, sets the clock at every boot and keeps the fixes in place. Without it, this plugin can't be downloaded or updated.
 
-   ```sh
-   sudo ntpdate -u -b time.google.com
-   curl -fsSL --cacert /etc/ssl/certs/ca-certificates.crt https://raw.githubusercontent.com/DIEHARDave/deltakit-remotescreen/main/prepare.sh | bash
-   ```
+Download and install:
 
-   Don't use `timedatectl set-ntp true`: on this image it stops the time service rather than starting it.
+```sh
+cd ~
+git clone https://github.com/DIEHARDave/deltakit-remotescreen.git deltakit-remotescreen
+~/deltakit-remotescreen/install.sh
+```
 
-2. Download and install:
-
-   ```sh
-   cd ~
-   git clone https://github.com/DIEHARDave/deltakit-remotescreen.git deltakit-remotescreen
-   ~/deltakit-remotescreen/install.sh
-   ```
-
-The installer runs the system fixes again and installs a boot service that keeps the clock right, so the fixes are in place whichever FLSun plugin you install first. It restarts Moonraker but not Klipper, so it's safe to run during a print. Run it again after a FLSun firmware update that resets the web server.
+The installer restarts Moonraker but not Klipper, so it's safe to run during a print. Run it again after a FLSun firmware update that resets the web server.
 
 **Updating from v0.1.x:** run `~/deltakit-remotescreen/install.sh` once after updating. v0.2.0 renames the service from `flsun-remote-screen` to `flsun_remote_screen`, because FLSun's Moonraker only restarts a service named like its update manager entry. Until you do, the update manager can't restart the remote screen after an update.
 
@@ -107,11 +100,6 @@ If you recalibrate HelixScreen's touch, the remote screen picks up the new calib
 | `~/printer_data/config/moonraker.conf` | Adds `[include flsun_remote_screen.conf]` (a backup is saved first) |
 | `~/printer_data/moonraker.asvc` | Adds `flsun_remote_screen`, so the update manager can restart it |
 | Moonraker webcams | Adds the **Screen** webcam (`/screen/snapshot`), listed after your camera; skipped with `--no-webcam` |
-| System clock | Sets it now, and adds `flsun-timesync.service` (`/usr/local/bin/flsun-timesync`), which sets it at every boot, saves it to `/etc/lasttime` and restarts ntpd. FLSun's `/etc/monitor` restores the date from that file at each boot but, because of a bug, never updates it, so without this fix the clock returns to the same old date after every boot |
-| `/etc/ssl/certs` | Rebuilds the missing certificate links (`update-ca-certificates`) |
-| git | Reinstalls Debian's git package (2.20.1-2+deb10u9) to restore the https support FLSun deleted |
-
-DeltaKit Timelapse makes the same three system fixes with the same files, so installing both plugins, in either order, is safe.
 
 ## How it works
 
