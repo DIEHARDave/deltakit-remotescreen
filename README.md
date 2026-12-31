@@ -13,13 +13,13 @@
 
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
-View and control the **FLSun T1 Pro** touchscreen from any web browser on a phone, tablet or computer. This is the same kind of remote screen that the Snapmaker U1 Extended Firmware offers.
+View and control the touchscreen of the **FLSun T1, S1 and V400** (T1 Pro and S1 Pro too) from any web browser on a phone, tablet or computer. This is the same kind of remote screen that the Snapmaker U1 Extended Firmware offers.
 
 Open `http://<printer-ip>/screen/` to see the printer's screen live. Click or tap to press its buttons, and drag to swipe or scroll.
 
 ## What it does
 
-- Mirrors the 480×272 screen and refreshes as soon as anything on it changes.
+- Mirrors the screen (480×272 on the T1, 1024×600 on the S1 and V400) and refreshes as soon as anything on it changes.
 - Shows the screen, touchable, as a second webcam in the Mainsail and Fluidd dashboard.
 - Turns clicks, taps and drags into real touches on the printer's screen.
 - Works with FLSun's stock screen. With HelixScreen installed it turns itself off and hands over to HelixScreen's own screen sharing; see [With HelixScreen](#with-helixscreen).

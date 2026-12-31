@@ -1,7 +1,7 @@
 {
-  "name": "FLSun T1 Pro Screen",
-  "short_name": "T1 Screen",
-  "description": "View and control the FLSun T1 Pro touchscreen",
+  "name": "FLSun Screen",
+  "short_name": "FLSun Screen",
+  "description": "View and control the touchscreen of the FLSun T1, S1 and V400",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
